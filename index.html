@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemora</title>
+<meta name="description" content="Lemora is a digital wardrobe: catalog your clothes, build outfits, plan what to wear, and get rule-based style suggestions.">
+<meta name="theme-color" content="#f8f7ee">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // Apply the saved theme before the first paint.
+  try { if (localStorage.getItem('lemora-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+</script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="#/dashboard"><i aria-hidden="true">L</i><span><b>Lemora</b><span>Digital Wardrobe</span></span></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#/dashboard">Dashboard</a>
+      <a href="#/closet">My Closet</a>
+      <a href="#/studio">Outfit Studio</a>
+      <a href="#/planner">Outfit Planner</a>
+      <a href="#/suggestions">Style Suggestions</a>
+      <a href="#/insights">Wardrobe Insights</a>
+      <a href="#/settings">Settings</a>
+    </nav>
+    <p class="sidebar-note"><b>My personal wardrobe</b><br><span class="muted" id="storage-note">Saved in this browser</span></p>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button id="menu-button" data-act="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <a class="brand" href="#/dashboard"><i aria-hidden="true">L</i><b>Lemora</b></a>
+      <form data-submit="header-search" role="search">
+        <input type="search" id="header-search" data-in="header-search" placeholder="Search your wardrobe" aria-label="Search your wardrobe" autocomplete="off">
+      </form>
+      <button class="btn" data-act="add-clothing">+ Add clothing</button>
+      <button class="btn soft" data-act="create-outfit">Create outfit</button>
+    </header>
+    <main id="view"><noscript>Lemora needs JavaScript to run.</noscript></main>
+  </div>
+</div>
+<div class="scrim" data-act="close-menu"></div>
+<dialog id="clothing-dialog" aria-label="Clothing details"></dialog>
+<dialog id="confirm-dialog" aria-label="Please confirm"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/config.js"></script>
+<script src="js/colors.js"></script>
+<script src="js/garments.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/database.js"></script>
+<script src="js/services.js"></script>
+<script src="js/sample-closet.js"></script>
+<script src="js/flatlay.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
